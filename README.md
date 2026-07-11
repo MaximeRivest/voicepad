@@ -58,7 +58,7 @@ Prerequisites are a JDK and Android SDK. The build script uses `aapt2`, `d8`,
 `zipalign`, and `apksigner` directly, so Gradle is not required.
 
 ```sh
-cd riddle/voicepad/android
+cd voicepad/android
 ./build.sh
 ```
 
@@ -66,11 +66,12 @@ The signed APK is written to `android/build/voicepad.apk`. To cross-build and
 stage the complete tablet bundle:
 
 ```sh
-cd riddle/quill
+cd quill
 ./build.sh
 cd ../voicepad
+./build.sh
 ./make-bundle.sh
 ```
 
-The bundle appears in `riddle/voicepad/dist/voicepad/`, including
+The bundle appears in `voicepad/dist/voicepad/`, including
 `voicepad.apk`, which the tablet serves from `GET /voicepad.apk`.
